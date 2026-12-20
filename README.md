@@ -107,12 +107,16 @@ ORDER BY i.stock_quantity;
 You need a free Oracle APEX workspace (for example at [apex.oracle.com](https://apex.oracle.com)).
 
 1. **Create the database objects.** In **SQL Workshop > SQL Scripts**, upload and run `database/bookstore_schema_and_data.sql`. It creates the tables, sample data, the view and the triggers.
-2. **Import the app.** In **App Builder > Import**, choose the file in `apex-app/` and install it, using your own schema.
-3. **Run the app.** Open the app, sign up, and log in as a Customer.
-4. **Make an Admin (optional).** After signing up, run this in **SQL Commands**, with your own username:
+2. **Create the login objects.** Run `database/app_users_and_auth.sql` the same way. It creates the user table and the login package.
+3. **Import the app.** In **App Builder > Import**, choose the file in `apex-app/` and install it, using your own schema.
+4. **Run the app.** Open the app, sign up, and log in as a Customer.
+5. **Create an Admin (optional).** Run this in **SQL Commands**, with your own details:
    ```sql
-   UPDATE app_users SET role = 'ADMIN' WHERE UPPER(username) = UPPER('your_username');
-   COMMIT;
+   BEGIN
+     bookstore_auth.create_admin('your_username', 'you@example.com', 'choose_a_password');
+     COMMIT;
+   END;
+   /
    ```
 
 ## Project Structure
@@ -128,11 +132,3 @@ bookstore-database-system/
 ## Built With
 
 Oracle Database · Oracle APEX · SQL and PL/SQL
-
-## Team
-
-Group 05, CSE302, Section 06
-
-- Md Mahir Hasan Shuvo
-- Ankita Saha
-- Azimus Shams Rifat
